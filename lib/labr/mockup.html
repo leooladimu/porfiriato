@@ -2780,7 +2780,7 @@ class Component extends DCLogic {
       amounts: [15, 35, 75, 150].map((v) => ({ value: v, pressed: !this.state.own && this.state.amount === v ? 'true' : 'false', pick: () => this.setState({ amount: v, own: false, gave: false }) })),
       ownCls: this.state.own ? 'is-on' : '',
       ownHasVal: this.state.ownVal !== '',
-      ownStyle: this.state.ownVal !== '' ? 'width:' + (this.state.ownVal.length + 0.5) + 'ch;text-align:left' : '',
+      ownStyle: this.state.ownVal !== '' ? 'width:' + (this.state.ownVal.length + 0.5) + 'ch;text-align:left' : 'font-size:clamp(14px,4.4vw,22px)',
       onOwn: (e) => { const raw = e.target.value; const v = parseFloat(raw); this.setState({ own: true, ownVal: raw, amount: v > 0 ? Math.round(v * 100) / 100 : 0, gave: false }); },
       onOwnFocus: () => { if (this.state.ownVal !== '') { const v = parseFloat(this.state.ownVal); this.setState({ own: true, amount: v > 0 ? Math.round(v * 100) / 100 : 0, gave: false }); } },
       batCount: String(Math.min(60, Math.round(this.state.amount / 5 * (this.state.monthly ? 1.5 : 1)))),
